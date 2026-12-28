@@ -1,0 +1,28 @@
+name: Build MH2 Comeback v4 ASI
+
+on:
+  push:
+    branches: [ main, master ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install MinGW-w64 (32-bit)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++-mingw-w64-i686
+
+      - name: Compile FallDebug_MH2_Comeback.asi
+        run: |
+          i686-w64-mingw32-g++ -shared -static -O2 dllmain.cpp -o FallDebug_MH2_Comeback.asi -lpsapi
+
+      - name: Upload ASI Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: FallDebug_MH2_Comeback
+          path: FallDebug_MH2_Comeback.asi
